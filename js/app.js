@@ -366,17 +366,46 @@
     [root,archive].filter(Boolean).forEach(box=>box.querySelectorAll('[data-project-detail]').forEach(card=>card.addEventListener('click',()=>{const p=data.projects.find(item=>item.id===card.dataset.projectDetail);if(p)openContentDetail({title:p.title,description:p.description,image:p.image_url,kicker:'ПРОЕКТ «ГОРОДА ЧУДЕС»',meta:[p.date,p.status].filter(Boolean).join(' · ')});})));
   }
 
-  // Поиск по содержимому сайта и локальный центр новых публикаций.
+  // Поиск по динамическим данным, FAQ и журналу обновлений.
   const NOTIFICATION_SEEN_KEY='gorod-chudes-notifications-seen-v1';
   let revealObserver=null;
+  let staticSearchItems=[];
+  async function loadStaticSearchItems(){
+    try{
+      const response=await fetch('faq.html',{cache:'no-store'});
+      if(!response.ok)throw new Error('FAQ не удалось загрузить: HTTP '+response.status);
+      const markup=await response.text();
+      const page=new DOMParser().parseFromString(markup,'text/html');
+      const items=[];
+      page.querySelectorAll('.faq-item').forEach(node=>{
+        const title=node.querySelector('summary')?.textContent?.trim()||'';
+        const description=[...node.querySelectorAll('p,li')].map(el=>el.textContent.trim()).filter(Boolean).join(' ');
+        if(title&&node.id)items.push({type:'faq',title,description,target:'faq.html#'+node.id,label:'FAQ'});
+      });
+      page.querySelectorAll('.update-item').forEach(node=>{
+        const title=node.querySelector('h3')?.textContent?.trim()||'';
+        const description=node.querySelector('p')?.textContent?.trim()||'';
+        if(title&&node.id)items.push({type:'update',title,description,target:'faq.html#'+node.id,label:'Обновление сайта'});
+      });
+      staticSearchItems=items;
+    }catch(error){
+      console.warn('Не удалось подготовить поиск по FAQ и обновлениям:',error);
+    }
+  }
   function siteSearchItems(){
-    const items=[];
+    const items=[{
+      type:'about',
+      title:data.settings.homeTitle||'Город ЧУДЕС',
+      description:data.settings.homeText||'Ученическое самоуправление второго корпуса МБОУ СОШ №12.',
+      target:'#about',
+      label:'О самоуправлении'
+    }];
     (data.members||[]).forEach(m=>items.push({type:'team',title:m.name,description:[m.role,m.schoolClass,m.committee].filter(Boolean).join(' · '),target:'#team',label:'Команда'}));
     (data.committees||[]).forEach(c=>items.push({type:'committee',title:c.name,description:[c.description,c.chair].filter(Boolean).join(' · '),target:'#committeesSection',label:'Комитет'}));
     (data.projects||[]).forEach(p=>items.push({type:'project',title:p.title,description:[p.description,p.status,p.date].filter(Boolean).join(' · '),target:'#projects',label:'Проект или событие'}));
     (data.gallery||[]).forEach(g=>items.push({type:'gallery',title:g.caption||'Фотография',description:'Фотография из галереи',target:'#gallery',label:'Галерея'}));
     sortedStories().forEach((s,i)=>items.push({type:'story',title:s.title,description:s.overlay?.text||'Фотоистория',target:'#stories',label:'История',storyIndex:i}));
-    return items;
+    return [...items,...staticSearchItems];
   }
   function renderSearchResults(query=''){
     const root=$('siteSearchResults');if(!root)return;
@@ -387,7 +416,8 @@
     root.querySelectorAll('[data-search-index]').forEach((button,i)=>button.addEventListener('click',()=>{
       const item=matches[i];closeSiteSearch();
       if(item.type==='story')openStory(item.storyIndex);
-      else if(item.target)document.querySelector(item.target)?.scrollIntoView({behavior:'smooth',block:'start'});
+      else if(item.target?.startsWith('#'))document.querySelector(item.target)?.scrollIntoView({behavior:'smooth',block:'start'});
+      else if(item.target)window.location.href=item.target;
     }));
   }
   function openSiteSearch(){
@@ -482,6 +512,9 @@
     });
     renderNotificationCenter();
     loadBroadcastHistory();
+    loadStaticSearchItems().then(()=>{
+      if(!$('siteSearchOverlay')?.hidden)renderSearchResults($('siteSearchInput')?.value||'');
+    });
     window.addEventListener('online', loadBroadcastHistory);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) loadBroadcastHistory();

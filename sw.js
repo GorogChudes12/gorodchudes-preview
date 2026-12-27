@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME='gorod-chudes-mobile-v2';
+const CACHE_NAME='gorod-chudes-mobile-v3';
 const APP_SHELL=[
   './',
   './index.html',
@@ -15,7 +15,7 @@ const APP_SHELL=[
   './css/modern-overrides.css?v=1',
   './js/supabase.js',
   './js/default-data.js',
-  './js/app.js?v=47',
+  './js/app.js?v=48',
   './js/dock.js?v=10',
   './js/faq.js?v=5',
   './js/push-notifications.js?v=8',
