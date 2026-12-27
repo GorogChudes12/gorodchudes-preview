@@ -1369,3 +1369,73 @@ html body.ideas-page .ideas-intro h1 em{
 html body:has(.hero-section) .section-heading h2{font-size:clamp(34px,8.5vw,44px)!important}
 html body.faq-page .faq-group-heading h2{font-size:clamp(27px,6vw,36px)!important}
 html body.ideas-page .ideas-intro h1{font-size:clamp(36px,9vw,48px)!important}
+
+
+/* HOME PAGE FIX: remove the branch photograph completely and use a plain white canvas. */
+html body:has(.hero-section),
+html body:has(.hero-section) #home,
+html body:has(.hero-section) main#home,
+html body:has(.hero-section) .hero-section,
+html body:has(.hero-section) .stories-section,
+html body:has(.hero-section) .annual-event-section,
+html body:has(.hero-section) .team-section-shell{
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+}
+html body:has(.hero-section) .hero-background-image{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  background:none!important;
+}
+html body:has(.hero-section) .hero-section::before,
+html body:has(.hero-section) .hero-section::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section{
+  min-height:0!important;
+  height:auto!important;
+  padding:34px 24px!important;
+  margin:0 auto 24px!important;
+  border-radius:0!important;
+  display:block!important;
+  overflow:visible!important;
+}
+html body:has(.hero-section) .hero-copy{
+  color:#292a25!important;
+  max-width:900px!important;
+  margin:0 auto!important;
+}
+html body:has(.hero-section) .hero-copy h1,
+html body:has(.hero-section) .hero-copy>p,
+html body:has(.hero-section) .hero-copy .eyebrow{
+  color:#292a25!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    width:100%!important;
+    min-height:0!important;height:auto!important;
+    padding:24px 18px 30px!important;
+    margin:0 auto 20px!important;
+    border-radius:0!important;
+    align-items:initial!important;
+    background:#fff!important;
+  }
+  html body:has(.hero-section) .hero-copy{
+    width:100%!important;max-width:none!important;
+    padding:0!important;margin:0!important;
+  }
+  html body:has(.hero-section) .hero-copy h1,
+  html body:has(.hero-section) .hero-copy>p,
+  html body:has(.hero-section) .hero-copy .eyebrow{
+    color:#292a25!important;
+  }
+  html body:has(.hero-section) .stories-section{
+    background:#fff!important;background-image:none!important;
+    border:0!important;box-shadow:none!important;
+  }
+}
