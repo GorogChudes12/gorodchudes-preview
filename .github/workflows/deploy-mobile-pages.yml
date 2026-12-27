@@ -1,4 +1,4 @@
-name: Deploy Gorod Chudes preview to GitHub Pages
+name: Deploy mobile-first holiday redesign to GitHub Pages
 on:
   push:
     branches: [main]
