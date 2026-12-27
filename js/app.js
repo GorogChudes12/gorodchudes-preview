@@ -184,7 +184,7 @@
   function renderStories(){
     const rail=$('storiesRail');if(!rail)return;const memories=storyMemories(),section=rail.closest('.stories-section');
     if(section)section.hidden=memories.length===0;
-    rail.innerHTML=memories.map((m,i)=>`<button type="button" class="story-bubble memory-bubble" data-memory-index="${i}" aria-label="Открыть воспоминание: ${esc(m.title)}"><span class="story-ring snow-globe"><img src="${esc(m.cover||'images/logo-no-fon.png')}" alt=""></span></button>`).join('');
+    rail.innerHTML=memories.map((m,i)=>`<button type="button" class="story-bubble memory-bubble" data-memory-index="${i}" aria-label="Открыть воспоминание: ${esc(m.title)}"><span class="story-ring snow-globe"><img src="${esc(m.cover||'images/logo-no-fon.png')}" alt="" onerror="this.closest('.story-bubble')?.remove()"></span></button>`).join('');
     rail.querySelectorAll('.memory-bubble img').forEach(img=>img.addEventListener('error',()=>{img.closest('.memory-bubble')?.remove();if(!rail.querySelector('.memory-bubble')&&section)section.hidden=true;},{once:true}));rail.querySelectorAll('[data-memory-index]').forEach(b=>b.addEventListener('click',()=>{const m=storyMemories()[Number(b.dataset.memoryIndex)];if(m?.stories.length)openStory(sortedStories().findIndex(s=>s.id===m.stories[0].id));}));loadStoryLikes();
   }
   function setStoryDockHidden(hidden){
