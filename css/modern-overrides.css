@@ -796,3 +796,204 @@ html body:has(.hero-section) .annual-team-unified #team.team-section-shell{
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* Focused refinements requested for the preview. Keep the existing team section untouched. */
+
+/* Homepage photo begins at the top edge; the header sits over the same photograph. */
+html body:has(.hero-section) .site-header{
+  position:absolute!important;
+  z-index:30!important;
+  top:0!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:min(1320px,calc(100% - 36px))!important;
+  margin:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body:has(.hero-section) .site-header :is(.brand,.brand b,.brand small,.main-nav a,.header-tool-button,.social-links a){
+  color:#fff!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.24)!important;
+}
+html body:has(.hero-section) .hero-section{
+  width:100%!important;
+  min-height:clamp(680px,100svh,940px)!important;
+  margin:0!important;
+  padding:clamp(150px,18vh,210px) clamp(22px,7vw,92px) 58px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .hero-background-image{
+  z-index:0!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+  background:transparent!important;
+}
+html body:has(.hero-section) .hero-section::before{
+  z-index:1!important;
+  inset:0!important;
+  background:linear-gradient(180deg,rgba(13,28,23,.30) 0%,rgba(13,28,23,.12) 34%,rgba(13,28,23,.70) 100%)!important;
+}
+html body:has(.hero-section) .hero-section::after{display:none!important;content:none!important}
+html body:has(.hero-section) .hero-copy{z-index:2!important}
+html body:has(.hero-section) .hero-copy h1,
+html body:has(.hero-section) .hero-copy>p{ text-shadow:0 2px 10px rgba(0,0,0,.32)!important; }
+html body:has(.hero-section) .hero-copy h1{max-width:760px!important}
+html body:has(.hero-section) .stories-section{margin-bottom:18px!important}
+html body:has(.hero-section) .stories-rail{align-items:center!important;gap:14px!important}
+html body:has(.hero-section) .story-bubble,
+html body:has(.hero-section) .memory-bubble{flex-basis:70px!important;width:70px!important;min-width:70px!important}
+html body:has(.hero-section) .story-ring,
+html body:has(.hero-section) .story-ring.snow-globe,
+html body:has(.hero-section) .memory-bubble .snow-globe{
+  width:66px!important;height:66px!important;min-width:66px!important;
+  padding:3px!important;border:2px solid #fff!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:none!important;overflow:hidden!important;
+}
+html body:has(.hero-section) .story-ring img,
+html body:has(.hero-section) .story-ring video,
+html body:has(.hero-section) .memory-bubble .snow-globe img{
+  width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;
+}
+html body:has(.hero-section) .story-bubble :is(b,small,.memory-bubble-title,.memory-story-count){display:none!important}
+html body:has(.hero-section) .annual-event-inner{
+  grid-template-columns:minmax(0,1fr) minmax(300px,410px)!important;
+  gap:clamp(28px,5vw,64px)!important;
+  background:#fff!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 8px 26px rgba(37,49,39,.06)!important;
+}
+html body:has(.hero-section) .annual-event-poster{max-width:410px!important}
+html body:has(.hero-section) .poster-open-hint{
+  left:12px!important;right:12px!important;bottom:12px!important;
+  justify-content:center!important;gap:10px!important;
+  width:max-content!important;max-width:calc(100% - 24px)!important;
+  padding:11px 18px!important;border:1px solid rgba(255,255,255,.8)!important;
+  border-radius:999px!important;background:#fff!important;color:#294536!important;
+  font-size:13px!important;font-weight:700!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body:has(.hero-section) .poster-open-hint b{font-size:16px!important}
+
+/* Project cards are text-only; administrator photos stay inside the detail dialog. */
+html body .project-detail-card .event-copy{display:flex!important;align-items:center!important;min-width:0!important}
+html body .project-detail-card .project-card-text{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+html body .project-detail-card .project-card-text b{font-size:15px!important;line-height:1.35!important}
+html body .project-detail-card .project-card-text small{font-size:12px!important;line-height:1.5!important}
+html body .project-detail-card.is-archived{
+  background:#e9e4d9!important;border-color:#d8d0c0!important;color:#45483f!important;
+}
+html body .project-detail-card.is-archived .event-date,
+html body .project-detail-card.is-archived .project-card-text b{color:#555347!important}
+html body .project-detail-card.is-archived .project-card-text small{color:#716d60!important}
+html body .project-archive-toggle{min-height:44px!important;padding:0 18px!important;border-radius:999px!important}
+
+/* FAQ: restore the previous plain light page treatment, retaining all content and accordions. */
+html body.faq-page{
+  background:#fff!important;background-image:none!important;background-color:#fff!important;
+}
+html body.faq-page::before,html body.faq-page::after{display:none!important;content:none!important}
+html body.faq-page .faq-main{margin-top:42px!important}
+html body.faq-page .faq-hero{
+  background:#fbf8f0!important;border:1px solid #eee8da!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.faq-page .faq-group{background:transparent!important}
+html body.faq-page .faq-item,
+html body.faq-page .update-item{
+  background:#fff!important;border:1px solid #eeeae2!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.faq-page .faq-item summary{color:#284536!important}
+html body.faq-page .faq-item p,html body.faq-page .update-item p{color:#62675f!important}
+
+/* Ideas form: transparent surface, distinct fields and a restrained focus state. */
+html body.ideas-page .ideas-form-section{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;padding:12px 0!important;
+}
+html body.ideas-page .idea-form{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;padding:clamp(18px,3vw,30px)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.ideas-page .idea-form label{color:#62563d!important;font-weight:600!important}
+html body.ideas-page .idea-form :is(input,textarea,select){
+  background:rgba(255,255,255,.46)!important;
+  color:#343a32!important;border:1px solid rgba(150,133,98,.38)!important;
+  border-radius:13px!important;box-shadow:none!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select):focus{
+  outline:none!important;border-color:#b99a55!important;
+  box-shadow:0 0 0 3px rgba(185,154,85,.14)!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select)::placeholder{color:#8b877b!important}
+
+/* Simple, opaque navigation matching the earlier non-glass dock. */
+html body nav.mobile-dock,
+html body nav.mobile-dock.glass-panel{
+  background:#fff!important;background-color:#fff!important;background-image:none!important;
+  opacity:1!important;filter:none!important;-webkit-filter:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 4px 14px rgba(48,39,22,.08)!important;
+  border:1px solid #eeeae2!important;animation:none!important;transition:none!important;
+}
+html body nav.mobile-dock::before,html body nav.mobile-dock::after,
+html body nav.mobile-dock>.dock-lens,html body nav.mobile-dock>.liquid-shader-canvas,
+html body nav.mobile-dock>canvas{display:none!important;content:none!important}
+html body nav.mobile-dock *,html body nav.mobile-dock *::before,html body nav.mobile-dock *::after{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  animation:none!important;transition:none!important;text-shadow:none!important;
+}
+html body nav.mobile-dock>.dock-link,
+html body nav.mobile-dock>.dock-link:hover,
+html body nav.mobile-dock>.dock-link:focus-visible{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;filter:none!important;transform:none!important;
+}
+html body nav.mobile-dock>.dock-link.is-active{
+  background:#f0ede7!important;background-color:#f0ede7!important;background-image:none!important;
+  border:1px solid #ebe6dc!important;box-shadow:none!important;
+}
+html body nav.mobile-dock .dock-icon.dock-image img{filter:none!important;-webkit-filter:none!important}
+
+/* Keep the directions heading on the same typographic scale as the team heading. */
+html body:has(.hero-section) #committeesSection .section-heading h2{
+  font-family:inherit!important;font-size:clamp(32px,4.4vw,54px)!important;
+  font-weight:500!important;line-height:1.02!important;letter-spacing:-.045em!important;
+  margin:10px 0 0!important;color:var(--gc-ink)!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .site-header{width:calc(100% - 24px)!important}
+  html body:has(.hero-section) .hero-section{
+    min-height:min(820px,100svh)!important;
+    padding:138px 18px 34px!important;
+  }
+  html body:has(.hero-section) .hero-background-image{object-position:67% center!important}
+  html body:has(.hero-section) .hero-copy{padding:0 4px!important}
+  html body:has(.hero-section) .stories-rail{gap:11px!important}
+  html body:has(.hero-section) .story-bubble,
+  html body:has(.hero-section) .memory-bubble{flex-basis:62px!important;width:62px!important;min-width:62px!important}
+  html body:has(.hero-section) .story-ring,
+  html body:has(.hero-section) .story-ring.snow-globe,
+  html body:has(.hero-section) .memory-bubble .snow-globe{
+    width:58px!important;height:58px!important;min-width:58px!important;
+  }
+  html body:has(.hero-section) .annual-event-inner{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:18px!important;padding:20px!important;
+  }
+  html body:has(.hero-section) .annual-event-poster{width:min(100%,390px)!important;max-width:390px!important}
+  html body:has(.hero-section) .annual-event-copy h2{font-size:clamp(28px,8vw,36px)!important}
+  html body.faq-page .faq-main{margin-top:24px!important}
+  html body.faq-page .faq-hero{padding:22px!important}
+  html body.ideas-page .ideas-form-section{padding:0!important}
+  html body.ideas-page .idea-form{padding:8px 0!important}
+}

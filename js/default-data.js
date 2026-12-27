@@ -31,7 +31,7 @@ window.GOROD_DEFAULTS = {
     homeText:'«Город ЧУДЕС» — команда активных, творческих и инициативных учеников второго корпуса МБОУ СОШ №12. Мы организуем мероприятия, воплощаем идеи, поддерживаем школьные инициативы и делаем школьную жизнь ярче и интереснее.',
     motto:'Город ЧУДЕС начинается с нашей идеи',
     homeSectionTitle:'Идеи становятся делами',
-    committeesTitle:'Работаем вместе',
+    committeesTitle:'Наши направления',
     galleryTitle:'Наша галерея',
     teamPageTitle:'Наша команда',
     teamPageText:'Знакомьтесь с командой ученического самоуправления «Город ЧУДЕС».',
@@ -42,6 +42,6 @@ window.GOROD_DEFAULTS = {
     concertDate:'29 декабря 2026 года · 14:30',
     concertLocation:'МБОУ СОШ №12, второй корпус',
     concertNote:'Пусть Новый год принесёт нам чудо!',
-    concertPoster:'https://d2jqrm6oza8nb6.cloudfront.net/datasets/ca4bb312-c9ce-4096-9dff-63a69fbad03b.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiYTA1MGIyYTMxY2RiYzliOCIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsImV4cCI6MTc5ODUxMzU3MX0.AA10fy47dD5X7ACr-7NWVzikWDrTfC0k1hyzM6-5HEI'
+    concertPoster:'images/c44a6182-ee39-4b25-b498-d86adb02f6de.png'
   }
 };
