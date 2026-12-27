@@ -52,12 +52,14 @@
       return false;
     }
     if (!supabase) { notify('Supabase не подключён: изменения сохранены только в этом браузере.'); return false; }
-    const { error } = await supabase.from('site_content').update({
-      data, updated_at: new Date().toISOString()
-    }).eq('id', 1).select('id').single();
-    if (error) {
+    try {
+      const { error } = await supabase.from('site_content').update({
+        data, updated_at: new Date().toISOString()
+      }).eq('id', 1).select('id').single();
+      if (error) throw error;
+    } catch (error) {
       console.error('Supabase save error:', error);
-      notify('Не удалось сохранить изменения в общей базе: ' + error.message);
+      notify('Не удалось сохранить изменения в общей базе: ' + (error?.message || 'проверьте подключение и повторите попытку.'));
       return false;
     }
     notify(message + ' Изменения опубликованы для всех посетителей.');
@@ -297,23 +299,46 @@
   }
   const ideaForm=$('publicIdeaForm');
   if(ideaForm)ideaForm.addEventListener('submit',async e=>{
-    e.preventDefault();const notice=$('ideaFormNotice'),button=ideaForm.querySelector('button[type="submit"]');
-    if(!supabase){notice.textContent='Отправка временно недоступна. Попробуй немного позже.';return;}
-    button.disabled=true;notice.textContent='Отправляем…';
-    const payload={name:$('ideaName').value.trim(),school_class:$('ideaClass').value.trim(),category:$('ideaCategory').value,message:$('ideaMessage').value.trim()};
-    if(containsProfanity(payload.name)||containsProfanity(payload.school_class)||containsProfanity(payload.message)){
-      button.disabled=false;
-      notice.textContent='В предложении обнаружены недопустимые выражения. Пожалуйста, убери их и отправь идею снова.';
+    e.preventDefault();
+    const notice=$('ideaFormNotice'),button=ideaForm.querySelector('button[type="submit"]');
+    if(!supabase){
+      if(notice)notice.textContent='Отправка временно недоступна. Попробуй немного позже.';
       return;
     }
-    const {data:createdIdea,error}=await supabase.from('idea_submissions').insert(payload).select('id').single();
-    button.disabled=false;
-    if(error){console.error('Idea submission:',error);notice.textContent='Не удалось отправить идею. Попробуй ещё раз позже.';return;}
+    const payload={
+      name:$('ideaName').value.trim(),
+      school_class:$('ideaClass').value.trim(),
+      category:$('ideaCategory').value,
+      message:$('ideaMessage').value.trim()
+    };
+    if(!payload.name||!payload.message){
+      if(notice)notice.textContent='Укажи имя и напиши текст предложения.';
+      (!payload.name?$('ideaName'):$('ideaMessage')).focus();
+      return;
+    }
+    if(containsProfanity(payload.name)||containsProfanity(payload.school_class)||containsProfanity(payload.message)){
+      if(notice)notice.textContent='В предложении обнаружены недопустимые выражения. Пожалуйста, убери их и отправь идею снова.';
+      return;
+    }
+    if(button)button.disabled=true;
+    if(notice)notice.textContent='Отправляем…';
     try{
-      const {error:notifyError}=await supabase.functions.invoke('send-idea-notification',{body:{idea_id:createdIdea.id}});
-      if(notifyError)console.warn('Уведомление администраторам об идее не отправлено:',notifyError.message);
-    }catch(notifyError){console.warn('Не удалось вызвать уведомление об идее:',notifyError);}
-    ideaForm.reset();notice.textContent='Спасибо! Идея отправлена администраторам на рассмотрение.';
+      const {data:createdIdea,error}=await supabase.from('idea_submissions').insert(payload).select('id').single();
+      if(error)throw error;
+      try{
+        const {error:notifyError}=await supabase.functions.invoke('send-idea-notification',{body:{idea_id:createdIdea?.id}});
+        if(notifyError)console.warn('Уведомление администраторам об идее не отправлено:',notifyError.message);
+      }catch(notifyError){
+        console.warn('Не удалось вызвать уведомление об идее:',notifyError);
+      }
+      ideaForm.reset();
+      if(notice)notice.textContent='Спасибо! Идея отправлена администраторам на рассмотрение.';
+    }catch(error){
+      console.error('Idea submission:',error);
+      if(notice)notice.textContent='Не удалось отправить идею. Проверь подключение и попробуй ещё раз позже.';
+    }finally{
+      if(button)button.disabled=false;
+    }
   });
 
   function renderTeam() {
@@ -377,10 +402,15 @@
   let broadcastHistory=[];
   async function loadBroadcastHistory(){
     if(!supabase)return;
-    const {data:row,error}=await supabase.from('site_content').select('broadcasts').eq('id',1).maybeSingle();
-    if(error){console.warn('Не удалось загрузить историю рассылок:',error.message);return;}
-    broadcastHistory=Array.isArray(row?.broadcasts)?row.broadcasts:[];
-    renderNotificationCenter();
+    try{
+      const {data:row,error}=await supabase.from('site_content').select('broadcasts').eq('id',1).maybeSingle();
+      if(error)throw error;
+      broadcastHistory=Array.isArray(row?.broadcasts)?row.broadcasts:[];
+      initializeNotificationBaseline();
+      renderNotificationCenter();
+    }catch(error){
+      console.warn('Не удалось загрузить историю рассылок:',error?.message||error);
+    }
   }
   function notificationItems(){
     return broadcastHistory.map(item=>({
@@ -393,9 +423,22 @@
       sent:Number(item.sent)||0
     })).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   }
-  function readSeenNotifications(){try{return JSON.parse(localStorage.getItem(NOTIFICATION_SEEN_KEY)||'[]');}catch{return [];}}
-  function initializeNotificationBaseline(){try{if(localStorage.getItem(NOTIFICATION_SEEN_KEY)===null)saveSeenNotifications(notificationItems().map(item=>item.key));}catch{}}
-  function saveSeenNotifications(keys){try{localStorage.setItem(NOTIFICATION_SEEN_KEY,JSON.stringify([...new Set(keys)]));}catch{}}
+  function readSeenNotifications(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(NOTIFICATION_SEEN_KEY)||'[]');
+      return Array.isArray(saved)?saved.filter(key=>typeof key==='string'):[];
+    }catch{return [];}
+  }
+  function initializeNotificationBaseline(){
+    try{
+      if(localStorage.getItem(NOTIFICATION_SEEN_KEY)===null){
+        saveSeenNotifications(notificationItems().map(item=>item.key));
+      }
+    }catch{}
+  }
+  function saveSeenNotifications(keys){
+    try{localStorage.setItem(NOTIFICATION_SEEN_KEY,JSON.stringify([...new Set(keys.filter(key=>typeof key==='string'))]));}catch{}
+  }
   function renderNotificationCenter(){
     const root=$('notificationCenterList');if(!root)return;
     const items=notificationItems(),seen=readSeenNotifications();
@@ -910,9 +953,33 @@
       const textInputs={homeSectionTitleInput:'homeSectionTitle',committeesTitleInput:'committeesTitle',galleryTitleInput:'galleryTitle',teamPageTitleInput:'teamPageTitle',teamPageTextInput:'teamPageText',projectsPageTitleInput:'projectsPageTitle',projectsPageTextInput:'projectsPageText'};
       Object.entries(textInputs).forEach(([id,key])=>{if($(id))data.settings[key]=val(id);});
       save('Тексты сайта обновлены.');};
-    $('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gorod-chudes-backup.json';a.click();URL.revokeObjectURL(a.href);};
+    $('exportData').onclick=()=>{
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='gorod-chudes-backup.json';
+      document.body.appendChild(a);a.click();a.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
     $('importData').onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.members)||!Array.isArray(d.committees)||!Array.isArray(d.projects)||!Array.isArray(d.gallery)||!d.settings)throw Error();data=d;save('Резервная копия восстановлена.');renderAdmin();}catch{notify('Не удалось прочитать резервную копию: проверьте формат JSON.');}};reader.readAsText(file);};
-    $('resetData').onclick=()=>{if(confirm('Сбросить все локальные изменения и восстановить исходное содержимое?')){data=clone(defaults);save('Исходные данные восстановлены.');renderAdmin();location.reload();}};
+    $('resetData').onclick=async()=>{
+      if(!confirm('Сбросить все изменения и восстановить исходное содержимое сайта?'))return;
+      const previousData=clone(data),button=$('resetData');
+      if(button)button.disabled=true;
+      data=clone(defaults);
+      try{
+        const saved=await save('Исходные данные восстановлены.');
+        if(!saved){
+          data=previousData;
+          try{localStorage.setItem(KEY,JSON.stringify(data));}catch{}
+          document.dispatchEvent(new Event('gorod-data-changed'));
+          renderAdmin();
+          return;
+        }
+        window.location.reload();
+      }finally{
+        if(button)button.disabled=false;
+      }
+    };
     renderAdmin();
     loadIdeas();
   }
