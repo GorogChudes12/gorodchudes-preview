@@ -1510,3 +1510,178 @@ html body .notification-overlay{
   html body .detail-dialog{width:calc(100vw - 22px)!important;border-radius:23px!important}
   html body .detail-dialog .detail-dialog-body{padding:22px!important}
 }
+
+
+/* FIX: show every story circle without clipping the horizontal rail. */
+html body .stories-section{
+  display:block!important;visibility:visible!important;overflow:visible!important;
+  width:100%!important;max-width:100%!important;
+}
+html body .stories-rail{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(72px,1fr))!important;
+  justify-items:center!important;align-items:start!important;
+  gap:12px 8px!important;
+  width:100%!important;max-width:100%!important;
+  overflow:visible!important;overflow-x:visible!important;
+  padding:10px 4px 14px!important;
+  margin:0!important;
+}
+html body .memory-bubble{
+  display:flex!important;flex:initial!important;
+  width:100%!important;max-width:88px!important;min-width:0!important;
+  align-items:center!important;justify-content:flex-start!important;
+}
+html body .memory-bubble .story-ring,
+html body .memory-bubble .story-ring.snow-globe{
+  width:68px!important;height:68px!important;min-width:68px!important;
+  flex:0 0 68px!important;display:block!important;overflow:hidden!important;
+}
+html body .memory-bubble-title{
+  width:100%!important;max-width:88px!important;white-space:normal!important;
+}
+
+/* FIX: poster section was inheriting layout rules from the old two-column block. */
+html body .annual-team-unified,
+html body .annual-event-section,
+html body .annual-event-inner{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;
+}
+html body .annual-event-section{
+  width:min(100% - 28px,480px)!important;
+  margin:26px auto 34px!important;padding:0!important;
+  border:0!important;border-radius:24px!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body .annual-event-section::before,
+html body .annual-event-section::after{display:none!important;content:none!important}
+html body .annual-event-inner{
+  width:100%!important;max-width:100%!important;margin:0 auto!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;
+}
+html body .annual-event-poster{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:2!important;
+  width:100%!important;max-width:440px!important;height:auto!important;
+  max-height:none!important;min-height:0!important;
+  margin:0 auto!important;padding:0!important;
+  overflow:hidden!important;border:1px solid rgba(255,255,255,.82)!important;
+  border-radius:24px!important;background:transparent!important;
+  transform:none!important;box-shadow:0 18px 48px rgba(35,40,36,.12)!important;
+  line-height:0!important;cursor:pointer!important;
+}
+html body .annual-event-poster>img{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;height:auto!important;max-height:none!important;
+  object-fit:contain!important;border-radius:inherit!important;
+}
+html body .annual-event-poster .poster-more-button{
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;
+}
+@media(max-width:700px){
+  html body .annual-event-section{width:calc(100% - 28px)!important;margin:20px auto 28px!important}
+  html body .annual-event-poster{width:100%!important;max-width:420px!important;border-radius:19px!important}
+  html body .stories-rail{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 6px!important}
+  html body .memory-bubble{max-width:100%!important}
+}
+
+/* FULL LIQUID GLASS: FAQ and Ideas, including every card, control and navigation surface. */
+html body.faq-page,
+html body.ideas-page{
+  background-color:#f6eadb!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,249,239,.28),rgba(255,249,239,.38)),
+    url("../images/5285098369338518518.jpg")!important;
+  background-size:cover!important;background-position:center top!important;
+  background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+html body.faq-page :is(.site-header,.faq-hero,.faq-group,.faq-group-heading,
+.faq-item,.update-item,.mobile-dock,.site-footer),
+html body.ideas-page :is(.site-header,.ideas-intro,.idea-form,.ideas-form-section,
+.idea-section,.mobile-dock,.site-footer){
+  background:linear-gradient(145deg,
+    rgba(255,255,255,.62) 0%,
+    rgba(255,255,255,.30) 48%,
+    rgba(255,255,255,.44) 100%)!important;
+  background-image:linear-gradient(145deg,
+    rgba(255,255,255,.62) 0%,
+    rgba(255,255,255,.30) 48%,
+    rgba(255,255,255,.44) 100%)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 14px 40px rgba(53,45,34,.075),
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(255,255,255,.24)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(175%) contrast(1.03)!important;
+  backdrop-filter:blur(26px) saturate(175%) contrast(1.03)!important;
+}
+html body.faq-page .faq-main,
+html body.ideas-page .ideas-main{
+  background:transparent!important;background-image:none!important;
+}
+html body.faq-page .faq-group{
+  padding:clamp(16px,3vw,26px)!important;
+  border-radius:24px!important;margin:22px auto!important;
+}
+html body.faq-page .faq-hero,
+html body.ideas-page .ideas-intro{
+  border-radius:26px!important;
+}
+html body.faq-page .faq-item,
+html body.faq-page .update-item{
+  border-radius:18px!important;margin:10px 0!important;
+  padding:17px 19px!important;
+}
+html body.faq-page .faq-item[open]{
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.38))!important;
+}
+html body.ideas-page .ideas-intro{
+  padding:clamp(20px,4vw,34px)!important;
+  margin:22px auto 20px!important;
+}
+html body.ideas-page .idea-form{
+  padding:clamp(18px,4vw,30px)!important;
+  border-radius:24px!important;gap:16px!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select){
+  width:100%!important;min-height:48px!important;
+  color:#30362f!important;
+  background:rgba(255,255,255,.36)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:14px!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.5)!important;
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+}
+html body.ideas-page .idea-form textarea{min-height:140px!important;padding:14px!important}
+html body.ideas-page .idea-form :is(input,textarea,select):focus{
+  outline:none!important;border-color:rgba(180,147,80,.72)!important;
+  box-shadow:0 0 0 3px rgba(185,154,98,.14),inset 0 1px 2px rgba(255,255,255,.55)!important;
+}
+html body.ideas-page .idea-form button.hero-primary{
+  border:1px solid rgba(255,255,255,.76)!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,rgba(245,222,157,.88),rgba(223,194,117,.76))!important;
+  box-shadow:0 8px 22px rgba(151,119,53,.12),inset 0 1px 0 rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+}
+html body.faq-page .faq-group-heading,
+html body.faq-page .faq-group-icon{
+  background:rgba(255,255,255,.26)!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  border-radius:16px!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+}
+html body.faq-page .faq-item summary,
+html body.faq-page .update-item :is(h3,p,time),
+html body.ideas-page .ideas-intro :is(h1,p),
+html body.ideas-page .idea-form :is(label,.idea-form-notice){
+  color:#343a35!important;
+}
+html body.faq-page .faq-item summary::marker{color:#b99a62!important}
+@media(max-width:700px){
+  html body.faq-page,html body.ideas-page{background-attachment:scroll!important}
+  html body.faq-page .faq-group{padding:14px!important}
+  html body.ideas-page .ideas-intro{margin:18px auto 16px!important}
+  html body.ideas-page .ideas-form-section{width:calc(100% - 22px)!important}
+}
