@@ -1076,3 +1076,136 @@ html body:has(.hero-section) .annual-event-inner{background:#fff!important;box-s
   html body:has(.hero-section) .site-header{width:calc(100% - 28px)!important;padding:10px 0!important}
   html body:has(.hero-section) .hero-section{min-height:0!important;padding:22px 18px 34px!important}
 }
+
+
+/* Latest mobile refinements from the supplied screenshots. */
+
+/* Team cards: narrower visual weight, smaller type and calmer hierarchy. */
+html body:has(.hero-section) .leadership-grid,
+html body:has(.hero-section) .people-grid{
+  gap:12px!important;
+}
+html body:has(.hero-section) .person-card{
+  min-height:150px!important;
+  border-radius:17px!important;
+}
+html body:has(.hero-section) .person-content{
+  padding:17px 18px!important;
+}
+html body:has(.hero-section) .person-kicker{
+  font-family:Manrope, sans-serif!important;
+  font-size:8px!important;letter-spacing:.12em!important;
+  font-weight:600!important;margin-bottom:12px!important;
+}
+html body:has(.hero-section) .person-content h3{
+  font-family:Manrope, sans-serif!important;
+  font-size:14px!important;line-height:1.42!important;
+  font-weight:500!important;letter-spacing:-.02em!important;
+}
+html body:has(.hero-section) .person-content .person-meta,
+html body:has(.hero-section) .person-bio{
+  font-family:Manrope,sans-serif!important;font-size:10px!important;
+  line-height:1.45!important;font-weight:400!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .leadership-grid,
+  html body:has(.hero-section) .people-grid{grid-template-columns:1fr!important;gap:9px!important}
+  html body:has(.hero-section) .person-card{min-height:112px!important}
+  html body:has(.hero-section) .person-content{padding:14px 16px!important}
+  html body:has(.hero-section) .person-kicker{margin-bottom:8px!important}
+  html body:has(.hero-section) .person-content h3{font-size:13px!important}
+}
+
+/* Social links belong beside the hero action on mobile, not in the header. */
+@media(max-width:700px){
+  html body:has(.hero-section) .site-header>.social-links{display:none!important}
+  html body:has(.hero-section) .hero-social-links{
+    display:flex!important;align-items:center!important;gap:12px!important;
+    margin-left:0!important;
+  }
+  html body:has(.hero-section) .hero-social-links a{
+    width:35px!important;height:35px!important;min-width:35px!important;
+    display:grid!important;place-items:center!important;
+    background:transparent!important;border:0!important;
+    box-shadow:none!important;border-radius:0!important;
+  }
+  html body:has(.hero-section) .hero-social-links img{
+    width:100%!important;height:100%!important;object-fit:contain!important;
+  }
+}
+
+/* Remove the redundant caption laid over the concert poster. */
+html body:has(.hero-section) .poster-open-hint{display:none!important}
+
+/* FAQ background follows the warm, soft cream-peach treatment in the reference. */
+html body.faq-page{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,244,218,.95) 0%,rgba(255,244,218,0) 48%),
+    radial-gradient(ellipse at 92% 38%,rgba(247,220,192,.65) 0%,rgba(247,220,192,0) 52%),
+    linear-gradient(145deg,#f8e6d3 0%,#f7eadb 48%,#fbf3e8 100%)!important;
+  background-attachment:fixed!important;
+}
+html body.faq-page::before{
+  display:none!important;content:none!important;
+}
+html body.faq-page .faq-main{margin-top:30px!important}
+html body.faq-page .faq-hero{
+  background:linear-gradient(135deg,rgba(255,246,231,.84),rgba(247,225,202,.72))!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+  box-shadow:0 10px 28px rgba(113,83,47,.045)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.faq-page .faq-item,
+html body.faq-page .update-item{
+  background:rgba(255,249,240,.72)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+
+/* Ideas page: replace the stark white form surface with the same warm peach backdrop. */
+html body.ideas-page{
+  min-height:100vh!important;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(255,246,224,.96) 0%,rgba(255,246,224,0) 48%),
+    radial-gradient(ellipse at 90% 45%,rgba(245,218,190,.70) 0%,rgba(245,218,190,0) 52%),
+    linear-gradient(145deg,#f7e3ce 0%,#f8eadb 52%,#fbf2e7 100%)!important;
+  background-attachment:fixed!important;
+}
+html body.ideas-page .ideas-intro{
+  background:linear-gradient(135deg,rgba(255,246,231,.62),rgba(247,225,202,.42))!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:22px!important;padding:24px!important;
+}
+html body.ideas-page .ideas-form-section,
+html body.ideas-page .idea-section{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;
+}
+html body.ideas-page .idea-form{
+  background:linear-gradient(145deg,rgba(255,246,231,.64),rgba(247,225,202,.52))!important;
+  background-image:linear-gradient(145deg,rgba(255,246,231,.64),rgba(247,225,202,.52))!important;
+  border:1px solid rgba(255,255,255,.84)!important;
+  border-radius:22px!important;box-shadow:none!important;
+  padding:clamp(16px,3vw,26px)!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select){
+  background:rgba(255,255,255,.34)!important;
+  border:1px solid rgba(154,139,112,.30)!important;
+  color:#343a32!important;box-shadow:none!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select):focus{
+  background:rgba(255,255,255,.52)!important;
+  border-color:#b99a55!important;
+  box-shadow:0 0 0 3px rgba(185,154,85,.12)!important;
+}
+html body.ideas-page .idea-form button{
+  width:100%!important;justify-content:center!important;
+  background:#e9cf79!important;color:#665321!important;
+}
+html body.ideas-page .idea-form-notice{color:#8e8067!important}
+@media(max-width:700px){
+  html body.ideas-page .ideas-intro{width:calc(100% - 24px)!important;margin:24px auto 16px!important;padding:20px 16px!important}
+  html body.ideas-page .ideas-form-section{width:calc(100% - 16px)!important;margin:12px auto!important}
+  html body.ideas-page .idea-form{padding:14px 12px!important;gap:12px!important}
+  html body.ideas-page .idea-form label:nth-child(3){grid-column:1/-1!important}
+}
