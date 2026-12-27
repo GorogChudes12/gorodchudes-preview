@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Город ЧУДЕС · зимняя версия",
+  "short_name": "Город ЧУДЕС",
+  "description": "Ученическое самоуправление второго корпуса МБОУ СОШ №12",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f0",
+  "theme_color": "#183d32",
+  "icons": [
+    {
+      "src": "images/logo-no-fon.png?v=3",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
