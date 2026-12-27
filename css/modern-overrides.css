@@ -997,3 +997,41 @@ html body:has(.hero-section) #committeesSection .section-heading h2{
   html body.ideas-page .ideas-form-section{padding:0!important}
   html body.ideas-page .idea-form{padding:8px 0!important}
 }
+
+
+/* Homepage: clean white canvas, no decorative branch overlays or glass panels. */
+html,body{background:#fff!important;background-image:none!important}
+html body:has(.hero-section){background:#fff!important;background-image:none!important}
+html body:has(.hero-section)::before,
+html body:has(.hero-section)::after,
+html body:has(.hero-section) .hero-section::after{display:none!important;content:none!important}
+html body:has(.hero-section) .hero-section{
+  position:relative!important;isolation:isolate!important;
+  background:#fff!important;background-image:none!important;
+  border-radius:0!important;box-shadow:none!important;
+  width:100%!important;margin:0!important;
+}
+html body:has(.hero-section) .hero-background-image{
+  display:block!important;position:absolute!important;
+  inset:0 0 auto!important;width:100%!important;height:clamp(340px,72vw,720px)!important;
+  object-fit:cover!important;object-position:center top!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section::before{
+  display:block!important;content:""!important;position:absolute!important;
+  inset:0 0 auto!important;height:clamp(340px,72vw,720px)!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.2) 58%,#fff 100%)!important;
+  pointer-events:none!important;
+}
+html body:has(.hero-section) .hero-copy{position:relative!important;z-index:2!important}
+html body:has(.hero-section) .stories-section{background:transparent!important;box-shadow:none!important}
+html body:has(.hero-section) .story-bubble,
+html body:has(.hero-section) .memory-bubble{background:transparent!important;box-shadow:none!important}
+html body:has(.hero-section) .story-ring,
+html body:has(.hero-section) .memory-bubble .snow-globe{
+  background:#fff!important;border:2px solid #fff!important;box-shadow:0 1px 5px rgba(0,0,0,.12)!important;
+}
+html body:has(.hero-section) .site-header{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;border:0!important;
+}
